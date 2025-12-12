@@ -1,0 +1,131 @@
+ FullStack Project
+Project 26: E-Commerce Shopping System – ShopKart
+A full-featured online marketplace enabling users to browse products, manage
+carts, place orders, and track deliveries. It supports product management for
+admins/sellers and a seamless shopping experience for customers.
+User Authentication
+• JWT-Based Login System
+Implement secure, stateless authentication using JWT for all users interacting with
+the platform.
+• Role-Based Access Control (RBAC)
+Define user roles with controlled access to system features:
+• Shopper: Browse catalogs, add to cart, checkout, and review items.
+• Seller: Manage product listings, view sales, and process orders.
+• Admin: Monitor platform activity, manage categories, and handle disputes.
+Frontend Modules
+1. Product Catalog and Search
+• Grid view of products with images, prices, and ratings.
+• Advanced filtering (Brand, Price Range, Category).
+• Search bar with predictive text.
+• Product detail page with zoomable images and specs.
+2. Shopping Cart and Wishlist
+• Add/remove items and update quantities.
+• Real-time price calculation with tax and shipping.
+• "Save for Later" / Wishlist functionality.
+• Coupon code input field.
+3. Checkout and Payment
+• Multi-step checkout (Address -> Shipping Method -> Payment).
+• Saved address management.
+• Integration with payment gateway (Stripe/PayPal mock).
+• Order summary confirmation.
+4. User Order History
+• List of active and past orders.
+• Track shipment status (Shipped, Out for Delivery).
+• Initiate return or refund requests.
+• Write product reviews.
+5. Seller/Admin Dashboard
+• Form to add/edit products with image upload.
+• View incoming orders and update status to "Shipped".
+• Sales analytics charts (Revenue vs. Time).
+• Inventory management alerts.
+Backend Modules (Spring Boot + SQL + NoSQL)
+1. Authentication Service (SQL)
+• Secure APIs for login, signup, and token refresh.
+• Role validation and token-based access to protected endpoints.
+2. Product and Inventory APIs (NoSQL)
+• CRUD operations for products, categories, and attributes.
+• Inventory decrement logic upon successful order.
+• Search optimization using keywords.
+3. Order Processing APIs (NoSQL)
+• Create order records with line items and shipping info.
+• State machine for order status (Pending -> Confirmed -> Shipped).
+• Handle return logic and wallet refunds.
+4. Cart and Wishlist APIs (NoSQL)
+• Manage persistent cart state for logged-in users.
+• Logic to validate stock availability before checkout.
+• Store wishlist items.
+5. Review and Recommendation APIs (NoSQL)
+• Store and retrieve user ratings and text reviews.
+• Logic to fetch "Related Products" based on category.
+• Admin moderation endpoints.
+Deliverables
+• Complete authentication system with role-based access using JWT.
+• Product catalog with search, filter, and sort capabilities.
+• Full shopping cart and checkout workflow.
+• Seller dashboard for inventory and order management.
+• Order tracking and history system.
+• Scalable RESTful backend services built with Spring Boot.
+• Modular and responsive frontend developed using .
+• Backend data persistence using SQL or a relational database.
+• API documentation and example requests using Swagger/OpenAPI.
+• GitHub repository link containing the complete project source code.
+Deployment
+The system is deployed using a combination of cloud services for hosting the
+frontend, backend, and databases. The deployment process is organized into four
+parts: frontend deployment, backend deployment, SQL database setup, and NoSQL
+database setup.
+1. Frontend Deployment (Vercel)
+The React frontend is deployed on Vercel for fast hosting, automatic builds, and
+seamless GitHub integration.
+Steps:
+• Push the frontend code to GitHub.
+• Open Vercel and choose “Import Git Repository.”
+• Select the repository and ensure it points to the frontend folder (if it's a monorepo).
+• Configure the build settings:
+ • Build command: npm run build
+ • Output directory: build or dist (based on your project setup)
+• Add required environment variables such as:
+REACT_APP_API_URL = <Backend API URL>
+• Deploy the project and copy the live frontend URL provided by Vercel.
+2. Backend Deployment (Render using Docker)
+The Spring Boot backend is containerized using Docker and deployed on Render
+to provide a reliable runtime environment with integrated environment variable
+management.
+Steps:
+• Push the backend code and Dockerfile to GitHub.
+• Create a new Web Service in Render and select Docker as the deployment option.
+• Connect the GitHub repository and specify the backend directory.
+• Add required environment variables:
+• SPRING_DATASOURCE_URL (SQL Database)
+• SQL_URI (SQL Atlas)
+• JWT_SECRET
+• Deploy the service and use the generated backend URL for API access.
+3. SQL Database Configuration (Aiven or Any Cloud SQL Service)
+The SQL database is used for storing authentication data, user credentials, and
+other structured records.
+Steps:
+• Create a new SQL database instance using any cloud SQL provider (example:
+Aiven, Azure SQL, AWS RDS, or shared hosting).
+• Copy the database connection string provided by the SQL service.
+• Add the connection string to Render as:
+SPRING_DATASOURCE_URL = <SQL connection string>
+• Create required tables and configure credentials as needed.
+4. NoSQL Database Configuration (MongoDB Atlas)
+MongoDB Atlas is used for storing flexible data structures like student profiles,
+course details, attendance records, and chat messages.
+Steps:
+• Create a MongoDB cluster in MongoDB Atlas.
+• Add a database user and assign the necessary permissions.
+• Copy the MongoDB SRV connection string from the Atlas dashboard.
+• Save the connection string in Render as:
+MONGO_URI = <MongoDB SRV URL>
+5. Final Integration and Testing
+Steps:
+• Update the frontend environment variable (REACT_APP_API_URL) with the
+Render backend URL.
+• Redeploy the frontend on Netlify to apply the updated API configuration.
+• Test the complete workflow, including authentication, data fetching, form
+submissions, and communication modules.
+• Verify that the frontend, backend, SQL database, and NoSQL database are
+connected properly.
+• Configure custom domains for both frontend and backend if needed.
